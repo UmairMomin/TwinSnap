@@ -127,7 +127,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelega
 
     private func setLaunchAtLogin(_ on: Bool) {
         do {
-            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            if on {
+                // Drops an entry left by a copy signed differently, which macOS would otherwise keep rejecting.
+                try? SMAppService.mainApp.unregister()
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
         } catch {
             NSLog("TwinSnap: cannot change the login item: %@", error.localizedDescription)
         }
@@ -251,8 +257,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelega
         switch setting {
         case .launchAtLogin:
             setLaunchAtLogin(on)
-            // Switched off in System Settings before: only the user can allow it again there.
-            if on && SMAppService.mainApp.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
+            // If macOS did not take it, show the list where the user can, instead of the switch silently flipping back.
+            if on && SMAppService.mainApp.status != .enabled { SMAppService.openSystemSettingsLoginItems() }
         case .autoPair:
             autoPair = on
             watcher.watchRunningApps()

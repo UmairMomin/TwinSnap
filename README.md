@@ -58,7 +58,7 @@ macOS warns that this access lets an app do almost anything. TwinSnap uses it to
 Needs Xcode with the macOS 27.3 SDK or later.
 
 ```bash
-SIGN_IDENTITY=- ./build.sh
+SIGN_IDENTITY=- ./Scripts/build.sh
 ```
 
 The app is created at `build/TwinSnap.app`. Run the tests with `swift test`.
