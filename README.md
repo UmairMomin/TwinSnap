@@ -38,3 +38,7 @@ SIGN_IDENTITY=- ./build.sh
 The app is created at `build/TwinSnap.app`. Run the tests with `swift test`.
 
 With `SIGN_IDENTITY=-` macOS asks for access again after each rebuild. Use your own code signing certificate name to avoid that.
+
+## License
+
+[GPL-3.0](LICENSE)
